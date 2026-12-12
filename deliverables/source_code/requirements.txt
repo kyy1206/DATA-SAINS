@@ -1,0 +1,12 @@
+jupyter
+notebook
+ipykernel
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+joblib
+streamlit
+python-docx
+python-pptx

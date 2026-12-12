@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+notebooks/executed/
+*.pyc
+models/trained/*
+models/artifacts/*
+data/processed/*
+data/splits/*
+results/*
+!models/trained/.gitkeep
+!models/artifacts/.gitkeep
+!data/processed/.gitkeep
+!data/processed/physiology_features_clean.csv
+!data/splits/.gitkeep
+!results/.gitkeep

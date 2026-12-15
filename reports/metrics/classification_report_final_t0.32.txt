@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+ Tidak Stres     0.8182    0.1742    0.2872       155
+       Stres     0.6550    0.9759    0.7839       249
+
+    accuracy                         0.6683       404
+   macro avg     0.7366    0.5750    0.5356       404
+weighted avg     0.7176    0.6683    0.5933       404

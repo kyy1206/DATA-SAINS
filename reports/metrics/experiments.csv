@@ -1,0 +1,6 @@
+model,hidden_layers,n_hidden,learning_rate,epochs_max,epochs_run,batch_size,optimizer,dropout,val_accuracy,val_precision,val_recall,val_f1,val_auc
+Model 1,8,1,0.01,100,27,16,adam,0.0,0.6238,0.6431,0.8755,0.7415,0.5835
+Model 2,16-8,2,0.01,100,37,16,adam,0.0,0.6411,0.6625,0.8514,0.7452,0.6759
+Model 3,32-16-8,3,0.001,200,92,16,adam,0.0,0.6436,0.6768,0.8072,0.7363,0.6859
+Model 4,16-8,2,0.001,200,200,32,adam,0.2,0.646,0.6506,0.9197,0.7621,0.6574
+Model 5,64-32-16,3,0.0001,250,250,32,adam,0.2,0.6337,0.6535,0.8635,0.7439,0.6108

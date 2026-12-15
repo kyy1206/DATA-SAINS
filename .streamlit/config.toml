@@ -1,0 +1,39 @@
+# Tema aplikasi - gaya minimalis ala Apple (light, satu mode terkunci).
+# Semua pengaturan visual ada di sini; app/app.py memakai elemen native Streamlit.
+
+[theme]
+base = "light"
+
+# Warna: putih bersih + abu Apple (#f5f5f7), teks hampir hitam, aksen biru Apple.
+primaryColor = "#0071e3"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f5f7"
+textColor = "#1d1d1f"
+borderColor = "#d2d2d7"
+linkColor = "#0066cc"
+linkUnderline = false
+
+# Tipografi: Inter (pengganti terdekat SF Pro di web), judul tebal-tipis khas Apple.
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap"
+baseFontSize = 16
+baseFontWeight = 400
+headingFontSizes = ["40px", "28px", "21px", "18px", "16px", "14px"]
+headingFontWeights = [600, 600, 600, 600, 500, 500]
+metricValueFontSize = "2.4rem"
+metricValueFontWeight = 600
+
+# Sudut membulat besar untuk kartu, tombol berbentuk pil (ciri khas Apple).
+baseRadius = "16px"
+buttonRadius = "980px"
+
+# Ruang napas yang lega.
+paddingTop = "2.5rem"
+paddingBottom = "4rem"
+
+# Warna kode & dataframe senada.
+codeBackgroundColor = "#f5f5f7"
+codeTextColor = "#1d1d1f"
+
+# Palet grafik (kalau nanti ada chart di app).
+chartCategoricalColors = ["#0071e3", "#5e5ce6", "#34c759", "#ff9f0a", "#ff375f", "#64d2ff", "#8e8e93"]

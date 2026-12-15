@@ -1,0 +1,77 @@
+========================================================================
+RINGKASAN DATA UNDERSTANDING (EDA) - VERSI OPTIMAL
+========================================================================
+
+Jumlah baris (data bersih) : 2689
+Jumlah partisipan          : 25
+Fitur input                : HR, RMSSD, SCL
+
+[1] Distribusi Kondisi Kerja
+  N (Netral (tanpa stres)  ) :  1029  ( 38.3%)
+  I (Interupsi             ) :   996  ( 37.0%)
+  T (Tekanan Waktu         ) :   664  ( 24.7%)
+
+[2] Distribusi Label Biner
+  Tidak Stres    :  1029  ( 38.3%)
+  Stres          :  1660  ( 61.7%)
+
+[3] Statistik Deskriptif Fitur
+              HR      RMSSD        SCL
+count  2689.0000  2689.0000  2689.0000
+mean     73.7807     0.0523   192.7806
+std       5.7514     0.0171    86.8855
+min      61.0000     0.0106    57.9746
+25%      70.6000     0.0400   119.8838
+50%      74.0425     0.0526   195.1368
+75%      77.0000     0.0607   220.9392
+max      86.6000     0.0894   372.4894
+
+[4] Rata-rata Fitur per Kelas Biner
+                  HR   RMSSD       SCL
+Tidak Stres  74.8153  0.0505  177.5183
+Stres        73.1394  0.0534  202.2414
+
+[5] Rata-rata Fitur per Kondisi Kerja
+                HR   RMSSD       SCL
+Condition                           
+I          73.1682  0.0536  200.8494
+N          74.8153  0.0505  177.5183
+T          73.0961  0.0531  204.3296
+
+[6] Korelasi antar Fitur & dengan Label
+           HR   RMSSD     SCL
+HR     1.0000 -0.3900 -0.0426
+RMSSD -0.3900  1.0000 -0.0344
+SCL   -0.0426 -0.0344  1.0000
+Korelasi dgn label:
+HR      -0.1417
+RMSSD    0.0837
+SCL      0.1383
+label    1.0000
+
+[7] Uji Beda Fitur antar Kelas Biner (Mann-Whitney U)
+     H0: tidak ada beda antara Tidak Stres dan Stres
+  HR      median 0=74.0425 | median 1=74.0425 | U=980399.5 | p=9.37e-11 | SIGNIFIKAN
+  RMSSD   median 0=0.0526 | median 1=0.0526 | U=789134.5 | p=8.71e-04 | SIGNIFIKAN
+  SCL     median 0=170.3548 | median 1=201.4151 | U=731758.5 | p=3.56e-10 | SIGNIFIKAN
+
+[8] Uji Beda Fitur antar 4 Kondisi (Kruskal-Wallis)
+     H0: semua kondisi memiliki distribusi yang sama
+  HR      H=41.96 | p=7.75e-10 | SIGNIFIKAN
+  RMSSD   H=11.50 | p=3.19e-03 | SIGNIFIKAN
+  SCL     H=40.48 | p=1.62e-09 | SIGNIFIKAN
+
+[9] Efek Ukuran Cohen's d (arah: Stres - Tidak Stres)
+  HR      d=-0.294 (kecil)
+  RMSSD   d=+0.173 (sangat kecil)
+  SCL     d=+0.287 (kecil)
+
+[10] Interpretasi Singkat (label final N vs {T,I})
+- SCL: median Tidak Stres 170 vs Stres 201 (p<0,001) -> SCL naik saat stres.
+- HR: signifikan (p<0,001) tetapi efek kecil dan arahnya negatif (d~-0,3):
+  rata-rata HR justru sedikit LEBIH RENDAH pada kondisi stres (73,1 vs 74,8 bpm).
+- RMSSD: signifikan (p<0,01), efek sangat kecil (d=+0,17), sedikit lebih
+  tinggi pada kondisi stres - berlawanan dengan asumsi umum HRV turun.
+- Korelasi antar fitur rendah -> tidak ada masalah multikolinearitas.
+- Variabilitas antar partisipan besar -> normalisasi personal dapat membantu.
+- Fase R (relaksasi) sudah dikeluarkan karena bukan kondisi kerja.

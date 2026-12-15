@@ -342,14 +342,19 @@ def statistical_report(df):
             f"({'besar' if abs(d)>=0.8 else 'sedang' if abs(d)>=0.5 else 'kecil' if abs(d)>=0.2 else 'sangat kecil'})")
 
     add("\n[10] Interpretasi Singkat (label final N vs {T,I})")
-    add("- SCL: median Tidak Stres 170 vs Stres 201 (p<0,001) -> SCL naik saat stres.")
-    add("- HR: signifikan (p<0,001) tetapi efek kecil dan arahnya negatif (d~-0,3):")
-    add("  rata-rata HR justru sedikit LEBIH RENDAH pada kondisi stres (73,1 vs 74,8 bpm).")
-    add("- RMSSD: signifikan (p<0,01), efek sangat kecil (d=+0,17), sedikit lebih")
-    add("  tinggi pada kondisi stres - berlawanan dengan asumsi umum HRV turun.")
+    m0 = df[df[cfg.TARGET_COL] == 0]
+    m1 = df[df[cfg.TARGET_COL] == 1]
+    for feat in cfg.FEATURES:
+        add(f"- {feat:<7} rata-rata Tidak Stres {m0[feat].mean():.3f} "
+            f"vs Stres {m1[feat].mean():.3f}")
+    add("- SCL naik saat stres (satu-satunya fitur yang searah teori umum).")
+    add("- HR justru sedikit LEBIH RENDAH pada kondisi stres (efek kecil).")
+    add("- RMSSD sedikit lebih tinggi saat stres - berlawanan dengan asumsi")
+    add("  umum HRV turun, tetapi efeknya sangat kecil.")
     add("- Korelasi antar fitur rendah -> tidak ada masalah multikolinearitas.")
     add("- Variabilitas antar partisipan besar -> normalisasi personal dapat membantu.")
     add("- Fase R (relaksasi) sudah dikeluarkan karena bukan kondisi kerja.")
+    add("- Baris yang ketiga fiturnya hilang sudah dibuang (lihat config.DROP_ALL_MISSING).")
 
     text = "\n".join(lines)
     (cfg.METRICS_DIR / "eda_report.txt").write_text(text, encoding="utf-8")

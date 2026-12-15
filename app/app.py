@@ -90,7 +90,7 @@ def main():
         "Klasifikasi kondisi kerja sebagai indikator stres dari **heart rate**, "
         "**RMSSD (HRV)**, dan **skin conductance level**."
     )
-    st.caption("Ensemble 15 model BPNN · data uji 404 sesi · akurasi 69,1% · AUC 0,715")
+    st.caption("Ensemble 15 model BPNN · data uji 330 sampel · akurasi 71,8% · AUC 0,724")
 
     # --------------------------- Input -----------------------------
     with st.container(border=True):
@@ -182,7 +182,7 @@ def main():
                 )
                 st.caption(
                     "Model linear hanya bisa membuat batas keputusan lurus. "
-                    "Pada data uji, AUC-nya 0,630 versus 0,715 milik ensemble BPNN — "
+                    "Pada data uji, AUC-nya 0,586 versus 0,724 milik ensemble BPNN — "
                     "selisih inilah yang menunjukkan pola nonlinier pada HR, RMSSD, dan SCL."
                 )
 
@@ -195,21 +195,21 @@ def main():
 - Imputasi **KNN (k=5)** · winsorizing batas IQR · **StandardScaler** ·
   split 70/15/15 secara stratified.
 - Model: **ensemble 15 BPNN** — rata-rata probabilitas 5 konfigurasi terbaik
-  ({32-16, 64-32, 32-16-8} × 3 seed), TensorFlow/Keras, optimizer Adam,
-  loss binary crossentropy.
+  ({32-16-8, 48-24-12, 32-16, 24-12} × 3 seed), TensorFlow/Keras, optimizer
+  Adam, loss binary crossentropy.
 
-**Kinerja data uji (404 sesi)**
+**Kinerja data uji (330 sampel)**
 | Metrik | Nilai |
 |---|---|
-| Akurasi | 69,1% |
-| F1-score (stres) | 77,0% |
-| ROC-AUC | 0,715 |
-| Recall stres | 83,9% |
+| Akurasi | 71,8% |
+| F1-score (stres) | 79,0% |
+| ROC-AUC | 0,724 |
+| Recall stres | 87,1% |
 
 **Model pembanding (bukan model utama)**
 - Regresi linear & regresi logistik dilatih pada data dan pipeline yang sama,
   tetapi hanya sebagai **baseline** untuk membuktikan perlunya hidden layer.
-- Kinerja uji: akurasi 63% · AUC 0,630 (jauh di bawah ensemble BPNN).
+- Kinerja uji: akurasi 63% · AUC 0,586 (jauh di bawah ensemble BPNN).
 - Nilainya ditampilkan di panel pembanding setelah Anda menekan "Analisis sekarang".
 
 Sumber angka: `reports/metrics/ensemble_final_metrics.json`,

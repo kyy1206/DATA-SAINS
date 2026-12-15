@@ -1,0 +1,34 @@
+{
+  "experiment": "ensemble 15 BPNN tanpa 492 baris tanpa data",
+  "n_rows": 2197,
+  "split": {
+    "train": 1537,
+    "val": 330,
+    "test": 330
+  },
+  "test_default_t050": {
+    "accuracy": 0.7182,
+    "precision": 0.7288,
+    "recall": 0.8557,
+    "f1": 0.7872,
+    "auc": 0.7201
+  },
+  "threshold_final": 0.48000000000000015,
+  "test_final": {
+    "accuracy": 0.7212,
+    "precision": 0.7243,
+    "recall": 0.8756,
+    "f1": 0.7928,
+    "auc": 0.7201
+  },
+  "confusion_t050": [
+    [
+      65,
+      64
+    ],
+    [
+      29,
+      172
+    ]
+  ]
+}

@@ -41,6 +41,8 @@ def load_v1_data():
     for c in FEATURES:
         df[c] = pd.to_numeric(df[c], errors="coerce").replace(cfg.MISSING_MARKER, np.nan)
     df = df[df[cfg.COL_CONDITION] != "R"].reset_index(drop=True)   # V1: buang R
+    if cfg.DROP_ALL_MISSING:   # buang baris tanpa fitur terukur (lihat config)
+        df = df[~df[FEATURES].isna().all(axis=1)].reset_index(drop=True)
     df["label"] = df[cfg.COL_CONDITION].apply(lambda c: 1 if c in cfg.STRESS_CONDITIONS else 0)
     return df
 

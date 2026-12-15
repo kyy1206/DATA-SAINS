@@ -29,9 +29,10 @@ dan SCL menggunakan Backpropagation Neural Network
 | SCL | ↑ saat arousal | Boucsein (2012) |
 
 ## Slide 5 — Preprocessing (Pipeline Final V1)
-Cleaning (999→NaN) · **Fase R (relaksasi) dibuang** → 2.689 baris · Label
-Stres{T,I}=1 / Tidak{N}=0 · Imputasi **KNN (k=5)** · Winsorizing outlier IQR 1,5 ·
-StandardScaler · Split 70/15/15 stratified (anti-leakage) → 1.881/404/404.
+Cleaning (999→NaN) · **Fase R (relaksasi) dibuang** → 2.689 baris · **492 baris
+tanpa fitur terukur dibuang** → 2.197 baris · Label Stres{T,I}=1 / Tidak{N}=0 ·
+Imputasi **KNN (k=5)** · Winsorizing outlier IQR 1,5 · StandardScaler ·
+Split 70/15/15 stratified (anti-leakage) → 1.537/330/330.
 
 ## Slide 6 — Arsitektur BPNN
 ```
@@ -45,34 +46,33 @@ Diagram `fig_12`: panel kiri BPNN, panel kanan **model pembanding Regresi Linear
 ## Slide 7 — Eksperimen (5 model dasar, validasi)
 | Model | Arsitektur | LR | Val Acc | Val AUC |
 |---|---|---|---|---|
-| 1 | 8 | 0,01 | 0,624 | 0,584 |
-| 2 | 16–8 | 0,01 | 0,641 | 0,676 |
-| **3** | **32–16–8** | **0,001** | 0,644 | **0,686** |
-| 4 | 16–8+drop | 0,001 | **0,646** | 0,657 |
-| 5 | 64–32–16+drop | 0,0001 | 0,634 | 0,611 |
+| 1 | 8 | 0,01 | 0,697 | 0,656 |
+| 2 | 16–8 | 0,01 | **0,727** | 0,750 |
+| **3** | **32–16–8** | **0,001** | 0,697 | **0,767** |
+| 4 | 16–8+drop | 0,001 | 0,691 | 0,704 |
+| 5 | 64–32–16+drop | 0,0001 | 0,694 | 0,646 |
 
 Model 3 (AUC terbaik) → lalu di-tuning 18 konfigurasi → dijadikan **ensemble 15 model**.
 Grafik `fig_14` = 5 eksperimen dasar; kinerja **15 anggota ensemble** ada di `fig_21`.
 
-## Slide 8 — Evaluasi Model Final (data Test, n=404)
+## Slide 8 — Evaluasi Model Final (data Test, n=330)
 **Ensemble 15 BPNN @ threshold 0,5:**
-Accuracy **69,1%** · F1 **77,0%** · **AUC 0,715** · Precision Stres 71,1% ·
-Recall Stres 83,9% (84 dari 100 stres tertangkap).
-Threshold 0,32 (fokus deteksi): Recall Stres **97,6%**, F1 78,4%.
-Grafik: confusion matrix (`fig_18`), ROC (`fig_19`), pengaruh fitur
+Accuracy **71,8%** · F1 **79,0%** · **AUC 0,724** · Precision Stres 72,3% ·
+Recall Stres 87,1% (175 dari 201 stres tertangkap).
+Pencarian threshold di validasi menghasilkan 0,50 (tidak ada ambang lain yang
+lebih baik). Grafik: confusion matrix (`fig_18`), ROC (`fig_19`), pengaruh fitur
 (`fig_17_penting_fitur_ensemble`).
 
 ## Slide 9 — Analisis & Pembanding Linear
-- **SCL paling berpengaruh** (AUC turun 0,147 bila dinetralkan) → HR 0,076 → RMSSD 0,064.
-- Membuang fase R + imputasi KNN menaikkan F1 dari 65,5% → 75,2%.
-- **Model pembanding linear** (pipeline sama): Linear Regression AUC 0,630 ·
-  Logistic Regression 0,630 · BPNN ensemble **0,715**
+- **SCL paling berpengaruh** (AUC turun 0,160 bila dinetralkan) → RMSSD 0,041 → HR 0,016.
+- Membuang fase R + imputasi KNN menaikkan F1 dari 64,0% → 73,9%.
+- **Model pembanding linear** (pipeline sama): Linear Regression AUC 0,586 ·
+  Logistic Regression 0,588 · BPNN ensemble **0,724**
   → terbukti ada pola **nonlinier**, backpropagation memberi nilai tambah.
-- Accuracy ±69% karena distribusi fitur antar kelas tumpang tindih (plafon wajar 3 fitur).
-- Trade-off threshold: 0,5 seimbang; 0,32 sensitif (banyak alarm palsu).
-- **Catatan jujur:** pada data ini hanya **SCL** yang naik saat stres (d=+0,29);
-  HR justru sedikit lebih rendah (d=−0,29) dan RMSSD sedikit lebih tinggi
-  (d=+0,17) — berbeda dari asumsi umum "HR↑ HRV↓", tetapi konsisten di semua
+- Accuracy 71,8% sudah di atas target 70%; kelas tetap tumpang tindih (plafon wajar 3 fitur).
+- **Catatan jujur:** pada data ini hanya **SCL** yang naik saat stres (d=+0,32);
+  HR justru sedikit lebih rendah (d=−0,33) dan RMSSD sedikit lebih tinggi
+  (d=+0,19) — berbeda dari asumsi umum "HR↑ HRV↓", tetapi konsisten di semua
   grafik dan model.
 
 ## Slide 10 — Demo Aplikasi
@@ -81,7 +81,7 @@ probabilitas. (Running: localhost:8511)
 
 ## Slide 11 — Kesimpulan
 - Pipeline Data Science lengkap & reproducible (dataset → app).
-- **Ensemble BPNN final: AUC 0,715 (test) · F1 maks 78,4% · Recall stres 84%.**
+- **Ensemble BPNN final: AUC 0,724 (test) · F1 79,0% · Recall stres 87,1%.**
 - Aplikasi berhasil diimplementasikan dan diuji tanpa error.
 
 ## Slide 12 — Daftar Pustaka & Tanya Jawab

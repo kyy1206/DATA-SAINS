@@ -5,14 +5,15 @@ Tahap Pengumpulan Data (B) dan Data Preprocessing (C) - PIPELINE FINAL (V1).
 
 Perubahan berdasarkan hasil analisis:
   - Fase R (relaksasi) BUKAN kondisi kerja -> DIHAPUS dari dataset.
+  - Baris yang KETIGA fiturnya hilang (999) -> DIHAPUS (tidak informatif).
   - Label biner: Stres {T, I} = 1 ; Tidak Stres {N} = 0.
   - Missing value: IMPUTASI KNN (5 tetangga), di-fit pada TRAIN.
   - Outlier: winsorizing batas IQR 1.5 dari TRAIN.
   - Standardisasi: StandardScaler di-fit pada TRAIN.
   - Split 70/15/15 stratified (anti data leakage).
 
-Alur: load -> clean -> buang R -> label -> dedup -> split -> imputasi KNN ->
-      winsorizing -> standardisasi -> simpan (data/splits, artifacts).
+Alur: load -> clean -> buang R -> label -> dedup -> buang baris kosong ->
+      split -> imputasi KNN -> winsorizing -> standardisasi -> simpan.
 """
 
 import json
@@ -62,6 +63,22 @@ def remove_duplicates(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def drop_unmeasurable(df: pd.DataFrame) -> pd.DataFrame:
+    """Buang baris yang seluruh fiturnya hilang (tidak ada informasi sama sekali).
+
+    Untuk baris seperti ini KNN tidak punya dasar mengukur kemiripan, sehingga
+    scikit-learn mengisinya dengan rata-rata train -> semua baris menjadi
+    vektor konstan yang sama. Baris itu hanya menambah noise pada model.
+    """
+    if not cfg.DROP_ALL_MISSING:
+        return df
+    n_before = len(df)
+    df = df[~df[cfg.FEATURES].isna().all(axis=1)].reset_index(drop=True)
+    print(f"3b. Baris tanpa fitur terukur: {n_before - len(df)} dibuang "
+          f"-> sisa {len(df)}")
+    return df
+
+
 def main():
     print("=" * 70)
     print("TAHAP PREPROCESSING - PIPELINE FINAL (V1: buang R + KNN)")
@@ -76,8 +93,12 @@ def main():
     print(f"2. Missing (999->NaN) : {missing_before}")
 
     df = drop_relax(df)
+    n_after_relax = len(df)
     df = add_label(df)
     df = remove_duplicates(df)
+    n_before_unmeasurable = len(df)
+    df = drop_unmeasurable(df)
+    n_dropped_unmeasurable = n_before_unmeasurable - len(df)
     print(f"4. Label: Stres {{T, I}}=1 ; Tidak Stres N=0 "
           f"-> {int(df[cfg.TARGET_COL].sum())} stres, "
           f"{int((df[cfg.TARGET_COL] == 0).sum())} tidak")
@@ -136,7 +157,8 @@ def main():
     summary = {
         "pipeline": "V1 FINAL (buang R + imputasi KNN + global scaler)",
         "n_raw_total": int(n_raw_total),
-        "n_dropped_relax": int(n_raw_total - len(df)),
+        "n_dropped_relax": int(n_raw_total - n_after_relax),
+        "n_dropped_unmeasurable": int(n_dropped_unmeasurable),
         "n_used": int(len(df)),
         "features": cfg.FEATURES,
         "missing_before": {k: int(v) for k, v in missing_before.items()},

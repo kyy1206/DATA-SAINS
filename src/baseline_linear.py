@@ -70,7 +70,7 @@ def best_f1_threshold(proba, y):
     return float(grid[int(np.argmax(scores))])
 
 
-def plot_comparison(rows):
+def plot_comparison(rows, n_test):
     """Bar chart Acc/F1/AUC pada threshold 0,5 (apple-to-apple dengan BPNN)."""
     order = ["Linear\nRegression", "Logistic\nRegression",
              "BPNN Model 3\n(tunggal)", "Ensemble 15 BPNN\n(final)"]
@@ -92,7 +92,7 @@ def plot_comparison(rows):
     ax.set_xticklabels(order, fontsize=8.5)
     ax.set_ylim(0, 1.0)
     ax.set_ylabel("Skor (data test)")
-    ax.set_title("Model Linear vs BPNN — Pipeline V1, Data Test (n=404, t=0,5)")
+    ax.set_title(f"Model Linear vs BPNN — Pipeline V1, Data Test (n={n_test}, t=0,5)")
     ax.legend(loc="upper left", fontsize=8.5, ncol=3)
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
@@ -145,6 +145,9 @@ def main():
     # ---- 3) Pembanding: BPNN (model tunggal & ensemble final) pada t=0,5 ----
     single = json.loads((cfg.METRICS_DIR / "test_metrics.json").read_text(encoding="utf-8"))
     ens = json.loads((cfg.METRICS_DIR / "ensemble_final_metrics.json").read_text(encoding="utf-8"))
+    # precision/recall lengkap ensemble ada di test_metrics_final.json
+    ens_full = json.loads((cfg.METRICS_DIR / "test_metrics_final.json").read_text(encoding="utf-8"))
+    ens_t05 = next((r for r in ens_full if abs(r["threshold"] - 0.5) < 1e-6), ens_full[0])
     results.append({
         "model": "BPNN Model 3 (tunggal)", "auc": single["roc_auc"],
         "at_0_5": {"threshold": 0.5, "accuracy": single["accuracy"],
@@ -154,7 +157,7 @@ def main():
     results.append({
         "model": "Ensemble 15 BPNN (final)", "auc": ens["test_default"]["auc"],
         "at_0_5": {"threshold": 0.5, "accuracy": ens["test_default"]["accuracy"],
-                   "precision": 0.7109, "recall": 0.8394,
+                   "precision": ens_t05["precision"], "recall": ens_t05["recall"],
                    "f1": ens["test_default"]["f1"], "n_pred_stres": None},
     })
 
@@ -196,7 +199,7 @@ def main():
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
     plot_comparison([{**{"accuracy": r["at_0_5"]["accuracy"], "f1": r["at_0_5"]["f1"]},
-                      "auc": r["auc"], "model": r["model"]} for r in results])
+                      "auc": r["auc"], "model": r["model"]} for r in results], len(yte))
     print("\n[OK] saved: baseline_linear_metrics.json, fig_20_perbandingan_baseline.png")
 
 

@@ -28,13 +28,13 @@ benar-benar memberi nilai tambah dibanding model linier.
 |---|---|---|
 | Jumlah input neuron | **3** | HR, RMSSD, SCL (sudah di-standardisasi) |
 | Jumlah hidden layer | 1 - 3 | bervariasi antar eksperimen |
-| Neuron per hidden | 8 / 16 / 32 / 64 | pola geometrik menurun |
+| Neuron per hidden | 8 / 12 / 16 / 24 / 32 / 48 / 64 | pola geometrik / hasil tuning |
 | Fungsi aktivasi hidden | **ReLU** | menghindari vanishing gradient |
 | Jumlah output neuron | **1** | klasifikasi biner |
 | Fungsi aktivasi output | **Sigmoid** | probabilitas 0-1 |
 | Loss | Binary Crossentropy | cocok untuk biner |
 | Optimizer | **Adam** | adaptif, stabil |
-| Learning rate | 0,01 / 0,001 / 0,0005 | skenario eksperimen |
+| Learning rate | 0,01 / 0,005 / 0,002 / 0,001 / 0,0001 | skenario eksperimen |
 | Epoch (maks) | 100 - 250 | + early stopping (patience 20; ensemble 25) |
 | Batch size | 8 / 16 / 32 | skenario eksperimen |
 | Regularisasi | Dropout (Model 4 & 5) | mencegah overfitting |
@@ -62,13 +62,13 @@ benar-benar memberi nilai tambah dibanding model linier.
 
 | Model (data test, t=0,5) | Acc | Precision | Recall | F1 | ROC-AUC |
 |---|---|---|---|---|---|
-| Linear Regression | 0.6287 | 0.6402 | 0.9076 | 0.7508 | 0.6302 |
-| Logistic Regression | 0.6312 | 0.6445 | 0.8956 | 0.7496 | 0.6302 |
-| BPNN Model 3 (tunggal) | 0.6733 | 0.6957 | 0.8353 | 0.7591 | 0.6934 |
-| Ensemble 15 BPNN (final) | 0.6906 | 0.7109 | 0.8394 | 0.7698 | 0.7146 |
+| Linear Regression | 0.6333 | 0.6418 | 0.9005 | 0.7495 | 0.5863 |
+| Logistic Regression | 0.6303 | 0.6447 | 0.8756 | 0.7426 | 0.588 |
+| BPNN Model 3 (tunggal) | 0.6939 | 0.7252 | 0.801 | 0.7612 | 0.704 |
+| Ensemble 15 BPNN (final) | 0.7182 | 0.7231 | 0.8706 | 0.7901 | 0.724 |
 
-R² regresi linear: train 0.042 · test 0.0429.
-Koefisien linear (fitur ter-standardisasi): {'HR': -0.0721, 'RMSSD': 0.0074, 'SCL': 0.0618}.
+R² regresi linear: train 0.0539 · test 0.0156.
+Koefisien linear (fitur ter-standardisasi): {'HR': -0.0704, 'RMSSD': 0.0237, 'SCL': 0.0734}.
 
 Grafik: `fig_20_perbandingan_baseline.png`; diagram arsitektur: `fig_12_arsitektur_bpnn.png` (BPNN vs linear).
-Selisih AUC (±0,08) menunjukkan hubungan fitur–label bersifat **nonlinier**, sehingga BPNN lebih tepat dipakai sebagai model utama.
+Selisih AUC (±0,14) menunjukkan hubungan fitur–label bersifat **nonlinier**, sehingga BPNN lebih tepat dipakai sebagai model utama.

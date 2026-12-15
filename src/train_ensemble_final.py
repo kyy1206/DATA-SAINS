@@ -33,8 +33,9 @@ from sklearn.preprocessing import StandardScaler
 import config as cfg
 
 FEATURES = ["HR", "RMSSD", "SCL"]
-CONFIGS = [([32, 16], 0.005, 8), ([32, 16], 0.002, 8), ([32, 16], 0.0005, 32),
-           ([64, 32], 0.0005, 16), ([32, 16, 8], 0.001, 32)]
+# 5 konfigurasi terbaik hasil tuning_v1.csv (diurutkan val AUC, tanpa duplikat)
+CONFIGS = [([32, 16, 8], 0.002, 8), ([48, 24, 12], 0.002, 8), ([32, 16], 0.005, 8),
+           ([24, 12], 0.001, 8), ([32, 16], 0.002, 8)]
 SEEDS = [42, 7, 123]
 ENS_DIR = cfg.TRAINED_DIR / "ensemble"
 ART_DIR = cfg.MODELS_DIR / "artifacts_ensemble"
@@ -48,6 +49,8 @@ def load_v1_data():
     for c in FEATURES:
         df[c] = pd.to_numeric(df[c], errors="coerce").replace(cfg.MISSING_MARKER, np.nan)
     df = df[df[cfg.COL_CONDITION] != "R"].reset_index(drop=True)   # buang fase R
+    if cfg.DROP_ALL_MISSING:   # buang baris tanpa fitur terukur (lihat config)
+        df = df[~df[FEATURES].isna().all(axis=1)].reset_index(drop=True)
     df["label"] = df[cfg.COL_CONDITION].apply(lambda c: 1 if c in cfg.STRESS_CONDITIONS else 0)
     return df
 

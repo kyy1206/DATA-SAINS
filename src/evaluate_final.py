@@ -46,6 +46,8 @@ def build_test():
     for c in FEATURES:
         df[c] = pd.to_numeric(df[c], errors="coerce").replace(cfg.MISSING_MARKER, np.nan)
     df = df[df[cfg.COL_CONDITION] != "R"].reset_index(drop=True)
+    if cfg.DROP_ALL_MISSING:   # buang baris tanpa fitur terukur (lihat config)
+        df = df[~df[FEATURES].isna().all(axis=1)].reset_index(drop=True)
     df["label"] = df[cfg.COL_CONDITION].apply(lambda c: 1 if c in cfg.STRESS_CONDITIONS else 0)
     _, test = train_test_split(df, test_size=0.15, stratify=df["label"], random_state=42)
     return test
@@ -75,8 +77,13 @@ def main():
     t = float(meta["threshold_final"])
     print(f"threshold final (validasi) = {t}")
 
+    # threshold tuned hanya dievaluasi bila berbeda nyata dari 0,5
+    thresholds = {"0.5": 0.5}
+    if abs(t - 0.5) > 1e-6:
+        thresholds[f"{t:.2f}"] = round(t, 2)
+
     rows = []
-    for tag, thr in [("0.5 (default)", 0.5), (f"{t} (tuned)", t)]:
+    for tag, thr in thresholds.items():
         pc = (proba >= thr).astype(int)
         rows.append({"threshold": thr,
                      "accuracy": round(accuracy_score(y, pc), 4),
@@ -90,8 +97,8 @@ def main():
     with open(cfg.METRICS_DIR / "test_metrics_final.json", "w", encoding="utf-8") as f:
         json.dump(rows, f, indent=2, ensure_ascii=False)
 
-    # classification report (threshold default 0.5 dan tuned)
-    for tag, thr in [("0.5", 0.5), (f"{t}", t)]:
+    # classification report untuk tiap threshold yang dievaluasi
+    for tag, thr in thresholds.items():
         pc = (proba >= thr).astype(int)
         rep = classification_report(y, pc, target_names=["Tidak Stres", "Stres"], digits=4)
         (cfg.METRICS_DIR / f"classification_report_final_t{tag}.txt").write_text(rep, encoding="utf-8")

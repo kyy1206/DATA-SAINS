@@ -167,13 +167,13 @@ def design_doc():
     add(f"| Jumlah input neuron | **{len(cfg.FEATURES)}** | HR, RMSSD, SCL "
         "(sudah di-standardisasi) |")
     add("| Jumlah hidden layer | 1 - 3 | bervariasi antar eksperimen |")
-    add("| Neuron per hidden | 8 / 16 / 32 / 64 | pola geometrik menurun |")
+    add("| Neuron per hidden | 8 / 12 / 16 / 24 / 32 / 48 / 64 | pola geometrik / hasil tuning |")
     add("| Fungsi aktivasi hidden | **ReLU** | menghindari vanishing gradient |")
     add("| Jumlah output neuron | **1** | klasifikasi biner |")
     add("| Fungsi aktivasi output | **Sigmoid** | probabilitas 0-1 |")
     add("| Loss | Binary Crossentropy | cocok untuk biner |")
     add("| Optimizer | **Adam** | adaptif, stabil |")
-    add("| Learning rate | 0,01 / 0,001 / 0,0005 | skenario eksperimen |")
+    add("| Learning rate | 0,01 / 0,005 / 0,002 / 0,001 / 0,0001 | skenario eksperimen |")
     add("| Epoch (maks) | 100 - 250 | + early stopping (patience 20; ensemble 25) |")
     add("| Batch size | 8 / 16 / 32 | skenario eksperimen |")
     add("| Regularisasi | Dropout (Model 4 & 5) | mencegah overfitting |")
@@ -203,7 +203,7 @@ def design_doc():
     add("")
     add("Grafik: `fig_20_perbandingan_baseline.png`; diagram arsitektur: "
         "`fig_12_arsitektur_bpnn.png` (BPNN vs linear).")
-    add("Selisih AUC (±0,08) menunjukkan hubungan fitur–label bersifat "
+    add("Selisih AUC (±0,14) menunjukkan hubungan fitur–label bersifat "
         "**nonlinier**, sehingga BPNN lebih tepat dipakai sebagai model utama.")
 
     text = "\n".join(lines)

@@ -100,12 +100,12 @@ def main():
                    "best_member_by_auc": best["model"]}, f, indent=2,
                   ensure_ascii=False)
 
-    plot(df, ens)
+    plot(df, ens, len(y))
     print("\n[OK] saved: ensemble_members.csv/.json, "
           "fig_21_kinerja_15_model.png")
 
 
-def plot(df, ens):
+def plot(df, ens, n_test):
     n = len(df)
     x = np.arange(n)
     # warna per konfigurasi: 3 seed berurutan memakai warna sama
@@ -142,7 +142,7 @@ def plot(df, ens):
                for i, c in enumerate(dict.fromkeys(df["konfigurasi"]))]
     fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=7,
                frameon=False, bbox_to_anchor=(0.5, -0.02))
-    fig.suptitle("Kinerja 15 Anggota Ensemble BPNN (data test, n=404)",
+    fig.suptitle(f"Kinerja 15 Anggota Ensemble BPNN (data test, n={n_test})",
                  fontsize=12, fontweight="bold")
     fig.tight_layout(rect=(0, 0.08, 1, 0.95))
     fig.savefig(cfg.FIGURES_DIR / "fig_21_kinerja_15_model.png",

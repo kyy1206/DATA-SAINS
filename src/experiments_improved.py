@@ -53,6 +53,8 @@ def build_dataset(label_mode, use_window):
     df = load_raw()
     if label_mode == "drop_R":
         df = df[df[cfg.COL_CONDITION] != "R"].reset_index(drop=True)
+    if cfg.DROP_ALL_MISSING:   # buang baris tanpa fitur terukur (lihat config)
+        df = df[~df[BASE_FEATURES].isna().all(axis=1)].reset_index(drop=True)
     df["label"] = df[cfg.COL_CONDITION].apply(
         lambda c: 1 if c in cfg.STRESS_CONDITIONS else 0)
 

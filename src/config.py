@@ -98,6 +98,10 @@ RANDOM_STATE = 42
 TEST_SIZE = 0.15
 VAL_SIZE = 0.15          # dari total, diambil dari sisa setelah test
 IQR_FACTOR = 1.5         # batas outlier (winsorizing berbasis IQR data train)
+# Buang baris yang KETIGA fiturnya hilang sekaligus (999). Baris seperti ini
+# tidak punya informasi apa pun, sehingga KNN hanya bisa mengisinya dengan
+# rata-rata train (menjadi vektor konstan). Nilainya = noise, bukan sinyal.
+DROP_ALL_MISSING = True
 
 # ---------------------------------------------------------------------------
 # Skenario eksperimen BPNN (Bab 5 & 6 tugas: minimal 3 eksperimen)

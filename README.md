@@ -15,18 +15,22 @@ BPNN/
 ├── models/
 │   ├── artifacts/               Imputer, scaler, label encoder
 │   └── trained/                 Model BPNN terbaik
+├── docs/
+│   └── diagrams/
+│       ├── 01_data_understanding/
+│       ├── 02_preprocessing/
+│       ├── 03_model/
+│       └── 04_evaluation/
 ├── results/
 │   ├── experiments/             Hasil 5 eksperimen
-│   ├── metrics/                 Metrik test dan classification report
-│   ├── confusion_matrices/      Confusion matrix
-│   └── plots/                   Grafik preprocessing dan training
+│   └── metrics/                 Metrik test dan classification report
 ├── app/                         Aplikasi Streamlit
 ├── docs/
 │   ├── report/                  Laporan DOCX
 │   └── sources/                 Sumber dan referensi
 ├── presentation/                Slide presentasi PPTX
-├── deliverables/                Produk akhir untuk dikumpulkan
-├── tools/                       Generator laporan, slide, dan deliverables
+├── tools/
+│   └── generate_diagrams.py      Generator diagram dokumentasi
 ├── requirements.txt
 └── README.md
 ```
@@ -40,7 +44,6 @@ BPNN/
 - `app/app.py`: aplikasi Streamlit.
 - `docs/report/laporan_project.docx`: laporan project.
 - `presentation/slide_presentasi.pptx`: slide presentasi.
-- `deliverables/`: versi akhir yang siap dikumpulkan.
 
 ## Menjalankan project
 
@@ -59,8 +62,12 @@ Buka notebook pada folder `notebooks/` secara berurutan:
 3. `03_bpnn_experiment.ipynb`
 4. `04_evaluation.ipynb`
 
-## Membuat laporan, slide, dan produk akhir
+Notebook preprocessing menggunakan IQR 1.5 berbasis data training untuk
+membatasi outlier. Batas tersebut diterapkan ke train, validation, dan test
+tanpa menghitung ulang dari validation atau test.
+
+## Membuat diagram
 
 ```powershell
-.\.venv\Scripts\python.exe tools\create_deliverables.py
+.\.venv\Scripts\python.exe tools\generate_diagrams.py
 ```
